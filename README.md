@@ -5,6 +5,8 @@
 一个 `UsbLock.exe`（约 38 KB），不联网、不上传、不加密你的任何文件。全部逻辑写在一个 C# 文件里，用系统自带的编译器就能构建。
 
 > **只想用、不想看代码？** 去 [Releases](https://github.com/mingyu6666/usb-lock-key/releases) 下载压缩包，解压双击即可。完整步骤见 [下载与安装说明](docs/下载与安装说明.md)。
+>
+> **先看视频也行**：[演示录像 usb-lock-guide.mp4](https://github.com/mingyu6666/usb-lock-key/releases/download/v2.1/usb-lock-guide.mp4)（9 分 23 秒，19 MB，从安装到拔盘锁定全过程）。
 
 ![拔盘蓝屏](docs/img/lock-bsod.png)
 
