@@ -36,6 +36,18 @@ namespace UsbLock
             }
         }
 
+        // 结束其他正在运行的 UsbLock 进程（安装时要覆盖目标 exe，旧实例会占着文件）
+        public static void KillOtherInstances()
+        {
+            int me = Process.GetCurrentProcess().Id;
+            foreach (Process p in Process.GetProcessesByName("UsbLock"))
+            {
+                if (p.Id == me) continue;
+                try { p.Kill(); p.WaitForExit(2000); }
+                catch { }
+            }
+        }
+
         public static void SetAutostart(bool on)
         {
             using (RegistryKey k = Registry.CurrentUser.OpenSubKey(
@@ -905,6 +917,19 @@ namespace UsbLock
             {
                 Directory.CreateDirectory(target);
                 try { File.Copy(src, dstExe, true); }
+                catch (IOException)
+                {
+                    // 目标文件被已在运行的旧实例占用：先结束它们再复制一次
+                    App.KillOtherInstances();
+                    System.Threading.Thread.Sleep(700);
+                    try { File.Copy(src, dstExe, true); }
+                    catch (Exception ex2)
+                    {
+                        App.Warn("复制程序失败：" + ex2.Message +
+                            "\n\n请右键右下角托盘里的小锁图标 → 退出，然后再点一次\"完成设置并启用\"。");
+                        return;
+                    }
+                }
                 catch (Exception ex) { App.Warn("复制程序失败：" + ex.Message); return; }
                 c.Save(Path.Combine(target, "config.ini"));
             }
